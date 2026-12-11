@@ -4,11 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <title>Jus bt Us</title>
+  <title>Jus bt Us — Friendsgiving 2026</title>
   <link rel="icon" type="image/png" href="/JBU_favicon_2026.png" />
 
   <style>
-    * {
+    *,
+    *::before,
+    *::after {
       box-sizing: border-box;
     }
 
@@ -41,18 +43,6 @@
       text-align: left;
     }
 
-    /* Temporary text heading; remove after adding the logo. */
-    .temporary-logo {
-      margin: 0 0 36px;
-      color: #ffffff;
-      font-size: clamp(3.2rem, 12vw, 7rem);
-      font-weight: 800;
-      line-height: 0.9;
-      letter-spacing: -0.07em;
-      text-align: center;
-    }
-
-    /* Use this class later for the SVG logo. */
     .logo {
       display: block;
       width: min(520px, 90%);
@@ -79,13 +69,35 @@
       line-height: 1.7;
     }
 
-    .body-copy p + p {
+    .body-copy p + p,
+    .body-copy .logo {
       margin-top: 28px;
     }
 
     .qr-reference {
       color: #ffffff;
       font-weight: 700;
+    }
+
+    /* Responsive 16:9 YouTube Embed */
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      margin-top: 44px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: #000000;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    .video-wrapper iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
     }
 
     @media (max-width: 520px) {
@@ -100,18 +112,22 @@
       .body-copy {
         margin-top: 42px;
       }
+
+      .video-wrapper {
+        margin-top: 32px;
+        border-radius: 12px;
+      }
     }
   </style>
 </head>
 
 <body>
   <main class="content">
-
     <img
-  src="/JBU_wordmark_20261128_backgroundremoved_fixed_02.png"
-  alt="Jus bt Us"
-  class="logo"
-/>
+      src="/JBU_wordmark_20261128_backgroundremoved_fixed_02.png"
+      alt="Jus bt Us"
+      class="logo"
+    />
 
     <p class="introduction">
       Jus bt Us (as in, “just between us”) is a b2b experience
@@ -123,14 +139,13 @@
         You received this card at one of our shows... err uh...
         <strong><em>shindigs:</em></strong>
       </p>
-  
-      <div class="body-copy">
-  
-    <img
-  src="/Friendsgiving_final.png"
-  alt="Friendsgiving"
-  class="logo"
-/>
+
+      <img
+        src="/Friendsgiving_final.png"
+        alt="Friendsgiving"
+        class="logo"
+      />
+
       <p>
         Come back here <span class="qr-reference">December 12th</span> to revisit
         that experience: an audio recording of the night along with
@@ -138,6 +153,15 @@
       </p>
     </div>
 
+    <div class="video-wrapper">
+      <iframe
+        src="https://www.youtube-nocookie.com/embed/1O84m1IphYc"
+        title="Jus bt Us — Friendsgiving 2026 (Full Set & Behind-the-Scenes)"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen
+      ></iframe>
+    </div>
   </main>
 </body>
 </html>
